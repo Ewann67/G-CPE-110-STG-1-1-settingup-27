@@ -8,27 +8,73 @@
 #include "../include/my.h"
 #include "../include/my_setting_up.h"
 #include <stdlib.h>
+#include <unistd.h>
+
+static void scan_row_update_max(const char *row, int row_index,
+    struct pos_x_y *pos, int *max_nbr)
+{
+    for (int j = 0; row[j] != '\0'; j++){
+        if (row[j] - '0' > *max_nbr) {
+            *max_nbr = row[j] - '0';
+            pos->x = j;
+            pos->y = row_index;
+        }
+    }
+}
+
+struct pos_x_y return_pos(char **tab)
+{
+    struct pos_x_y pos;
+    int max_nbr = 0;
+
+    for (int i = 1; tab[i] != NULL; i++)
+        scan_row_update_max(tab[i], i, &pos, &max_nbr);
+    return pos;
+}
+
+static void print_matrice(char **matrice, int pos_x, int pos_y, int size)
+{
+    int len = my_strlen(matrice[1]);
+
+    for (int i = pos_y; i > pos_y - size; i--){
+        for (int j = pos_x; j > pos_x - size; j--)
+            matrice[i][j] = 'x';
+    }
+    for (int i = 1; matrice[i] != NULL; i++){
+        write(1, matrice[i], len);
+        my_putchar('\n');
+        free(matrice[i]);
+    }
+    free(matrice);
+}
+
+static int number_by_position(char **tab, int x, int y)
+{
+    int nbr = tab[y][x] - '0';
+
+    return nbr;
+}
 
 int setting_up(char *path)
 {
     char *str = to_str(path);
     char **tab;
+    char **final;
     int max_square = 0;
-    int line_max = 0;
+    struct pos_x_y pos;
 
     if (str == NULL)
         return 84;
     tab = my_str_to_word_array_delim(str, '\n');
+    final = my_str_to_word_array_delim(str, '\n');
     if (verify_tab(tab))
         return 84;
     tab = to_bit_map(tab);
     tab = find_biggest_square(tab);
-    for (int i = 1; tab[i] != NULL; i++) {
-        line_max = find_max_in_line(tab[i]);
-        if (line_max > max_square)
-            max_square = line_max;
-    }
+    pos = return_pos(tab);
+    max_square = number_by_position(tab, pos.x, pos.y);
+    print_matrice(final, pos.x, pos.y, max_square);
     free(str);
-    show_and_free(tab, max_square);
+    show_and_free(tab);
     return 0;
 }

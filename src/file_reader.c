@@ -14,12 +14,12 @@ char *to_str(char *path)
 {
     char *perfect_alloc;
     int fd = open(path, O_RDONLY);
-    char *str = malloc(sizeof(char) * 50000);
+    char *str = malloc(sizeof(char) * 5000000);
     int cmpt = 0;
 
     if (fd == -1)
         return NULL;
-    cmpt = read(fd, str, 10000);
+    cmpt = read(fd, str, 5000000);
     close(fd);
     if (cmpt == -1)
         return NULL;

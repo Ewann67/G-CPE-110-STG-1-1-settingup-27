@@ -36,21 +36,8 @@ char **find_biggest_square(char **matrice)
     return matrice;
 }
 
-int find_max_in_line(char *line)
+void show_and_free(char **tab)
 {
-    int max = 0;
-
-    for (int j = 0; line[j] != '\0'; j++) {
-        if (line[j] - '0' > max) {
-            max = line[j] - '0';
-        }
-    }
-    return max;
-}
-
-void show_and_free(char **tab, int max_square)
-{
-    my_printf("%d\n", max_square);
     for (int i = 1; tab[i] != NULL; i++) {
         free(tab[i]);
     }
