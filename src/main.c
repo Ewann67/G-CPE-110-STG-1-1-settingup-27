@@ -9,7 +9,7 @@
 
 int main(int argc, char **argv)
 {
-    if (argc < 2)
-        return 84;
-    return setting_up(argv[1]);
+    if (argc == 2)
+        return setting_up(argv[1]);
+    return 84;
 }
