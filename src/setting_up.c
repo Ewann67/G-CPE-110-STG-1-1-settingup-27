@@ -32,7 +32,7 @@ struct pos_x_y return_pos(char **tab)
     return pos;
 }
 
-static void print_matrice(char **matrice, int pos_x, int pos_y, int size)
+void print_matrice(char **matrice, int pos_x, int pos_y, int size)
 {
     int len = my_strlen(matrice[1]);
 
@@ -48,7 +48,7 @@ static void print_matrice(char **matrice, int pos_x, int pos_y, int size)
     free(matrice);
 }
 
-static int number_by_position(char **tab, int x, int y)
+int number_by_position(char **tab, int x, int y)
 {
     int nbr = tab[y][x] - '0';
 

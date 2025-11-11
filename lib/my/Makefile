@@ -43,10 +43,11 @@ SRC	=	output.c	\
 		float_to_hexa.c	\
 		flag_a.c	\
 		frac_cmpt.c	\
-		nb_to_left.c	\
-		show_tag.c	\
-		my_str_to_word_array_delim.c	\
-		multiple_word_cmpt.c	\
+	nb_to_left.c	\
+	show_tag.c	\
+	my_str_to_word_array.c	\
+	my_str_to_word_array_delim.c	\
+	multiple_word_cmpt.c
 
 OBJ	=	$(SRC:.c=.o)
 
@@ -60,7 +61,7 @@ $(OBJ): $(SRC)
 	epiclang -c $(SRC)
 
 clean:
-	rm $(OBJ)
+	rm -f $(OBJ)
 
 fclean: clean
 	rm -f libmy.a

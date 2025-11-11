@@ -20,6 +20,10 @@ char *to_str(char *path);
 char *matrice_convert(char *tab);
 int verify_tab(char **tab);
 char **to_bit_map(char **tab);
+struct pos_x_y return_pos(char **tab);
+int number_by_position(char **tab, int x, int y);
+void print_matrice(char **matrice, int pos_x, int pos_y, int size);
 int setting_up(char *path);
+int setting_up_generation(char *nbr, char *pattern);
 
 #endif

@@ -11,6 +11,7 @@ SRC	=	src/main.c	\
 		src/converter.c	\
 		src/file_reader.c	\
 		src/utils.c	\
+		src/setting_up_gene.c	\
 
 OBJ	=	main.o	\
 		setting_up.o	\
@@ -18,6 +19,7 @@ OBJ	=	main.o	\
 		converter.o	\
 		file_reader.o	\
 		utils.o	\
+		setting_up_gene.o	\
 
 NAME	=	setting_up
 
