@@ -7,8 +7,10 @@
 
 #include "../include/my.h"
 #include <stdlib.h>
+#include <stddef.h>
+#include <unistd.h>
 
-int find_min_value(int a, int b, int c)
+static int find_min_value(int a, int b, int c)
 {
     if (a <= b && a <= c)
         return a;
@@ -42,4 +44,28 @@ void show_and_free(char **tab)
         free(tab[i]);
     }
     free(tab);
+}
+
+char **find_biggest_square2(char **matrice)
+{
+    for (int i = 1; matrice[i] != NULL; i++){
+        process_line(matrice, i);
+    }
+    return matrice;
+}
+
+void print_matrice2(char **matrice, int pos_x, int pos_y, int size)
+{
+    int len = my_strlen(matrice[1]);
+
+    for (int i = pos_y; i > pos_y - size; i--){
+        for (int j = pos_x; j > pos_x - size; j--)
+            matrice[i][j] = 'x';
+    }
+    for (int i = 0; matrice[i] != NULL; i++){
+        write(1, matrice[i], len);
+        my_putchar('\n');
+        free(matrice[i]);
+    }
+    free(matrice);
 }

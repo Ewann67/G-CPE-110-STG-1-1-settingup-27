@@ -25,5 +25,8 @@ int number_by_position(char **tab, int x, int y);
 void print_matrice(char **matrice, int pos_x, int pos_y, int size);
 int setting_up(char *path);
 int setting_up_generation(char *nbr, char *pattern);
+char **to_bit_map2(char **tab);
+char **find_biggest_square2(char **matrice);
+void print_matrice2(char **matrice, int pos_x, int pos_y, int size);
 
 #endif

@@ -30,3 +30,11 @@ char **to_bit_map(char **tab)
     }
     return tab;
 }
+
+char **to_bit_map2(char **tab)
+{
+    for (int i = 0; tab[i] != NULL; i++) {
+        tab[i] = matrice_convert(tab[i]);
+    }
+    return tab;
+}
