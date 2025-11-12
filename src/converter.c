@@ -18,7 +18,11 @@ char *matrice_convert(char *tab)
             matrice[j] = int_to_char(1);
             continue;
         }
-        matrice[j] = int_to_char(0);
+        if (matrice[j] == 'o') {
+            matrice[j] = int_to_char(0);
+            continue;
+        }
+        return NULL;
     }
     return matrice;
 }
@@ -27,6 +31,8 @@ char **to_bit_map(char **tab)
 {
     for (int i = 1; tab[i] != NULL; i++) {
         tab[i] = matrice_convert(tab[i]);
+        if (tab[i] == NULL)
+            return NULL;
     }
     return tab;
 }

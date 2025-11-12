@@ -38,12 +38,14 @@ char **find_biggest_square(char **matrice)
     return matrice;
 }
 
-void show_and_free(char **tab)
+int show_and_free(char **tab, char *str)
 {
     for (int i = 0; tab[i] != NULL; i++) {
         free(tab[i]);
     }
     free(tab);
+    free(str);
+    return 0;
 }
 
 char **find_biggest_square2(char **matrice)

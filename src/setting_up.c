@@ -71,11 +71,11 @@ int setting_up(char *path)
     if (verify_tab(tab))
         return 84;
     tab = to_bit_map(tab);
+    if (tab == NULL)
+        return 84;
     tab = find_biggest_square(tab);
     pos = return_pos(tab);
     max_square = number_by_position(tab, pos.x, pos.y);
     print_matrice(final, pos.x, pos.y, max_square);
-    free(str);
-    show_and_free(tab);
-    return 0;
+    return show_and_free(tab, str);
 }
