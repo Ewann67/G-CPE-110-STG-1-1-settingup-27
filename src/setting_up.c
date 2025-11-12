@@ -40,6 +40,7 @@ void print_matrice(char **matrice, int pos_x, int pos_y, int size)
         for (int j = pos_x; j > pos_x - size; j--)
             matrice[i][j] = 'x';
     }
+    free(matrice[0]);
     for (int i = 1; matrice[i] != NULL; i++){
         write(1, matrice[i], len);
         my_putchar('\n');

@@ -40,7 +40,7 @@ char **find_biggest_square(char **matrice)
 
 void show_and_free(char **tab)
 {
-    for (int i = 1; tab[i] != NULL; i++) {
+    for (int i = 0; tab[i] != NULL; i++) {
         free(tab[i]);
     }
     free(tab);

@@ -8,6 +8,7 @@
 #include "../include/my.h"
 #include "../include/my_setting_up.h"
 #include <stdlib.h>
+#include <unistd.h>
 
 static int pattern_nbr_verif(int nb, char *pattern, char *nbr)
 {
@@ -83,6 +84,11 @@ int setting_up_generation(char *nbr, char *pattern)
 
     if (pattern_nbr_verif(nb, pattern, nbr))
         return 84;
+    if (nb == 1){
+        my_putchar(pattern[0]);
+        my_putchar('\n');
+        return 0;
+    }
     tab = alloc_square(nb);
     final = alloc_square(nb);
     tab = put_pattern(nb, pattern, tab);
