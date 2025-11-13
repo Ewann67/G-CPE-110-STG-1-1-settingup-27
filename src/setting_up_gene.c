@@ -85,7 +85,10 @@ int setting_up_generation(char *nbr, char *pattern)
     if (pattern_nbr_verif(nb, pattern, nbr))
         return 84;
     if (nb == 1){
-        my_putchar(pattern[0]);
+        if (pattern[0] == '.') {
+            my_putchar('x');
+        } else
+            my_putchar(pattern[0]);
         my_putchar('\n');
         return 0;
     }
