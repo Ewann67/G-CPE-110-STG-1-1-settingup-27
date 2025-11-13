@@ -32,6 +32,16 @@ struct pos_x_y return_pos(char **tab)
     return pos;
 }
 
+struct pos_x_y return_pos2(char **tab)
+{
+    struct pos_x_y pos = {0, 0};
+    int max_nbr = 0;
+
+    for (int i = 0; tab[i] != NULL; i++)
+        scan_row_update_max(tab[i], i, &pos, &max_nbr);
+    return pos;
+}
+
 void print_matrice(char **matrice, int pos_x, int pos_y, int size)
 {
     int len = my_strlen(matrice[1]);

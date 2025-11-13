@@ -75,9 +75,9 @@ void find_the_biggest(char **tab, char **final, char *str, int nb)
     }
     tab = to_bit_map2(tab);
     tab = find_biggest_square2(tab);
-    pos2 = return_pos(tab);
+    pos2 = return_pos2(tab);
     max_square = number_by_position(tab, pos2.x, pos2.y);
-    free_square(tab, max_square);
+    free_square(tab, nb);
     print_matrice2(final, pos2.x, pos2.y, max_square);
 }
 
