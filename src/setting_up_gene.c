@@ -63,11 +63,16 @@ static void free_square(char **tab, int nb)
     free(tab);
 }
 
-void find_the_biggest(char **tab, char **final)
+void find_the_biggest(char **tab, char **final, char *str, int nb)
 {
     struct pos_x_y pos2;
     int max_square = 0;
 
+    if (my_strcmp(str, "o") == 1) {
+        print_matrice2(final, -1, -1, 0);
+        free_square(tab, nb);
+        return;
+    }
     tab = to_bit_map2(tab);
     tab = find_biggest_square2(tab);
     pos2 = return_pos(tab);
@@ -96,6 +101,6 @@ int setting_up_generation(char *nbr, char *pattern)
     final = alloc_square(nb);
     tab = put_pattern(nb, pattern, tab);
     final = put_pattern(nb, pattern, final);
-    find_the_biggest(tab, final);
+    find_the_biggest(tab, final, pattern, nb);
     return 0;
 }

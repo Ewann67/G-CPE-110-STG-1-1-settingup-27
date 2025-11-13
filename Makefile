@@ -24,7 +24,7 @@ OBJ	=	main.o	\
 NAME	=	setting_up
 
 all: library $(OBJ)
-	epiclang -o $(NAME) $(OBJ) lib/my/libmy.a
+	epiclang -o $(NAME) $(OBJ) lib/my/libmy.a -g
 
 library:
 	$(MAKE) -C lib/my/ all

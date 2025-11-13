@@ -21,7 +21,7 @@ static int find_min_value(int a, int b, int c)
 
 void process_line(char **matrice, int i)
 {
-    for (int j = 1; matrice[i][j] != '\0'; j++){
+    for (int j = 1; matrice[i][j] != '\0'; j++) {
         if (matrice[i][j] != '0') {
             matrice[i][j] = int_to_char(
                 find_min_value(matrice[i - 1][j - 1] - '0',
