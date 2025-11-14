@@ -40,6 +40,6 @@ char *to_str(char *path)
     close(fd);
     if (cmpt == -1)
         return NULL;
-    free(str);
-    return read_perfect_alloc(path, cmpt);
+    str[filestat.st_size] = '\0';
+    return str;
 }
