@@ -7,7 +7,7 @@
 
 #ifndef MY_SETTING_UP_H
     #define MY_SETTING_UP_H
-
+    #include <stdio.h>
 struct pos_x_y {
     int x;
     int y;

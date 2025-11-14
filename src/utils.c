@@ -9,6 +9,7 @@
 #include <stdlib.h>
 #include <stddef.h>
 #include <unistd.h>
+#include <stdio.h>
 
 static int find_min_value(int a, int b, int c)
 {

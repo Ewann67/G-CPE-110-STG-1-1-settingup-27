@@ -14,7 +14,7 @@ static void scan_row_update_max(const char *row, int row_index,
     struct pos_x_y *pos, int *max_nbr)
 {
     for (int j = 0; row[j] != '\0'; j++){
-        if (row[j] - '0' > *max_nbr) {
+        if ((int)row[j] - '0' > *max_nbr) {
             *max_nbr = row[j] - '0';
             pos->x = j;
             pos->y = row_index;

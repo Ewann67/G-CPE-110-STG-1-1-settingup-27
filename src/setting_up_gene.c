@@ -9,6 +9,7 @@
 #include "../include/my_setting_up.h"
 #include <stdlib.h>
 #include <unistd.h>
+#include <stdio.h>
 
 static int pattern_nbr_verif(int nb, char *pattern, char *nbr)
 {
