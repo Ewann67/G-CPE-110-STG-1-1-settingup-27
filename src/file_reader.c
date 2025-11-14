@@ -33,7 +33,7 @@ char *to_str(char *path)
     int cmpt = 0;
 
     stat(path, &filestat);
-    str = malloc(sizeof(char) * filestat.st_size);
+    str = malloc(sizeof(char) * filestat.st_size + 1);
     if (fd == -1)
         return NULL;
     cmpt = read(fd, str, filestat.st_size);
