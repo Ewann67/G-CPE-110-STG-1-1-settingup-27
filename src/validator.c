@@ -13,8 +13,12 @@ int verify_tab(char **tab)
 {
     int i = 1;
     int nbr_line = my_getnbr(tab[0]);
-    int line_length = my_strlen(tab[1]);
+    int empty_line = my_strlen(tab[0]);
+    int line_length;
 
+    if (empty_line == 0)
+        return 1;
+    line_length = my_strlen(tab[1]);
     if (tab == NULL)
         return 1;
     if (nbr_line <= 0 || line_length <= 0)
