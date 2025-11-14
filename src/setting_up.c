@@ -24,7 +24,7 @@ static void scan_row_update_max(const char *row, int row_index,
 
 struct pos_x_y return_pos(char **tab)
 {
-    struct pos_x_y pos;
+    struct pos_x_y pos = {0, 0};
     int max_nbr = 0;
 
     for (int i = 1; tab[i] != NULL; i++)
@@ -66,6 +66,35 @@ int number_by_position(char **tab, int x, int y)
     return nbr;
 }
 
+static int print_final_matrice(char **final)
+{
+    int len = my_strlen(final[1]);
+
+    free(final[0]);
+    for (int i = 1; final[i] != NULL; i++){
+        write(1, final[i], len);
+        my_putchar('\n');
+        free(final[i]);
+    }
+    free(final);
+    return 0;
+}
+
+static int process_and_print(char **tab, char **final, char *str)
+{
+    struct pos_x_y pos;
+    int max_square;
+
+    pos = return_pos(tab);
+    max_square = number_by_position(tab, pos.x, pos.y);
+    if (max_square == 0 || pos.y == 0) {
+        print_final_matrice(final);
+        return show_and_free(tab, str);
+    }
+    print_matrice(final, pos.x, pos.y, max_square);
+    return show_and_free(tab, str);
+}
+
 int setting_up(char *path)
 {
     char *str = to_str(path);
@@ -84,8 +113,5 @@ int setting_up(char *path)
     if (tab == NULL)
         return 84;
     tab = find_biggest_square(tab);
-    pos = return_pos(tab);
-    max_square = number_by_position(tab, pos.x, pos.y);
-    print_matrice(final, pos.x, pos.y, max_square);
-    return show_and_free(tab, str);
+    return process_and_print(tab, final, str);
 }

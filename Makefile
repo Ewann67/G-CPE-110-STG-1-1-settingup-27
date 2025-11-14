@@ -24,13 +24,13 @@ OBJ	=	main.o	\
 NAME	=	setting_up
 
 all: library $(OBJ)
-	epiclang -o $(NAME) $(OBJ) lib/my/libmy.a -g
+	epiclang -o $(NAME) $(OBJ) lib/my/libmy.a
 
 library:
 	$(MAKE) -C lib/my/ all
 
 $(OBJ): $(SRC)
-	epiclang -c $(SRC)
+	epiclang -c $(SRC) -g
 
 clean:
 	rm -f $(OBJ)
